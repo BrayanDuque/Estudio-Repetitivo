@@ -11,10 +11,12 @@ interface Props {
 }
 
 export default function CardEditor({ deck, cards, onAdd, onDelete, onBack }: Props) {
+  // Estados independientes para una tarjeta individual y el bloque de importación masiva.
   const [front, setFront] = useState('')
   const [back, setBack] = useState('')
   const [bulk, setBulk] = useState('')
 
+  // Agrega una sola tarjeta y limpia el formulario al completarlo.
   const addOne = () => {
     if (!front.trim() || !back.trim()) return
     onAdd([newCard(deck.id, front.trim(), back.trim())])
@@ -22,6 +24,7 @@ export default function CardEditor({ deck, cards, onAdd, onDelete, onBack }: Pro
     setBack('')
   }
 
+  // Convierte cada línea pregunta;respuesta en una tarjeta nueva.
   const addBulk = () => {
     const parsed = bulk
       .split('\n')

@@ -12,8 +12,10 @@ interface Props {
 }
 
 export default function DeckList({ decks, cards, onAdd, onDelete, onEdit, onStudy }: Props) {
+  // name almacena temporalmente el texto del formulario de creación.
   const [name, setName] = useState('')
 
+  // Valida el nombre, crea el mazo y vacía el campo.
   const submit = () => {
     const trimmed = name.trim()
     if (!trimmed) return

@@ -5,23 +5,31 @@ import DeckList from './components/DeckList'
 import CardEditor from './components/CardEditor'
 import StudySession from './components/StudySession'
 
+// Las vistas son estados discretos: inicio, edición de un mazo o sesión de estudio.
+// Guardar deckId permite identificar el mazo activo sin usar variables globales.
 type View =
   | { name: 'decks' }
   | { name: 'edit'; deckId: string }
   | { name: 'study'; deckId: string }
 
 export default function App() {
+  // useStore carga los datos de localStorage y devuelve setters compatibles con React.
   const { decks, setDecks, cards, setCards } = useStore()
+  // view controla qué pantalla se muestra actualmente.
   const [view, setView] = useState<View>({ name: 'decks' })
 
+  // Crea un mazo nuevo con un identificador único.
   const addDeck = (name: string) =>
     setDecks((d) => [...d, { id: crypto.randomUUID(), name }])
 
+  // Al eliminar un mazo también elimina todas sus tarjetas.
   const deleteDeck = (id: string) => {
     setDecks((d) => d.filter((x) => x.id !== id))
     setCards((c) => c.filter((x) => x.deckId !== id))
   }
 
+  // Agrega, elimina o actualiza tarjetas usando actualizaciones funcionales.
+  // Así se conserva siempre la versión más reciente del estado de React.
   const addCards = (newCards: Card[]) => setCards((c) => [...c, ...newCards])
   const deleteCard = (id: string) => setCards((c) => c.filter((x) => x.id !== id))
   const updateCard = (card: Card) =>

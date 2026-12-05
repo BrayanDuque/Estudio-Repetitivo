@@ -13,6 +13,16 @@ body { margin: 0; min-width: 320px; min-height: 100vh; }
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
+textarea, input { max-width: 100%; }
+
+@media (hover: none) {
+  .deck-card:hover,
+  .create-form button:hover,
+  .primary-button:hover,
+  .grade-grid button:hover {
+    transform: none;
+  }
+}
 
 .app-shell {
   min-height: 100vh;
@@ -334,24 +344,65 @@ button:disabled { cursor: not-allowed; }
   .deck-grid { grid-template-columns: repeat(2, 1fr); }
   .create-deck { align-items: stretch; flex-direction: column; }
   .create-form { width: 100%; }
+  .hero { min-height: 250px; }
+  .cards-list li { align-items: flex-start; }
+  .card-sides { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
 @media (max-width: 600px) {
   .topbar { height: 70px; }
   .topbar-inner, .main-content { padding-left: 16px; padding-right: 16px; }
   .brand small, .current-deck span { display: none; }
+  .brand strong { font-size: 16px; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+  .current-deck { max-width: 140px; }
+  .current-deck strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .main-content { padding-top: 18px; }
-  .hero { min-height: 310px; padding: 36px 26px; }
-  .hero h1 { font-size: 42px; }
+  .hero { min-height: 300px; border-radius: 22px; padding: 32px 22px; }
+  .hero h1 { font-size: clamp(36px, 12vw, 44px); }
+  .hero p { font-size: 14px; line-height: 1.55; }
   .hero-copy { max-width: 100%; }
   .hero-orbit { display: none; }
-  .create-deck { padding: 18px; }
-  .create-form { flex-direction: column; }
+  .create-deck { gap: 16px; border-radius: 18px; padding: 18px 16px; }
+  .create-deck h2 { font-size: 21px; }
+  .create-form { flex-direction: column; gap: 8px; }
   .create-form button { width: 100%; }
+  .deck-section-heading { margin-top: 28px; }
+  .deck-section-heading h2 { font-size: 26px; }
   .deck-grid, .editor-grid { grid-template-columns: 1fr; }
-  .card-sides { grid-template-columns: 1fr; gap: 4px; }
-  .flashcard { min-height: 340px; }
-  .flashcard-content { min-height: 290px; padding: 24px; }
-  .grade-grid { grid-template-columns: repeat(2, 1fr); }
+  .deck-card { border-radius: 18px; }
+  .empty-state { padding: 30px 16px; }
+  .page-title h1 { font-size: 34px; overflow-wrap: anywhere; }
+  .editor-panel { border-radius: 18px; padding: 18px 16px; }
+  .primary-button, .secondary-button { width: 100%; }
+  .cards-list-heading h2 { font-size: 22px; }
+  .cards-list li { gap: 8px; padding: 12px 8px 12px 12px; }
+  .card-sides { grid-template-columns: 1fr; gap: 5px; }
+  .card-sides p { white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+  .study-page { padding-top: 4px; }
+  .study-progress { margin-bottom: 12px; }
+  .flashcard { min-height: 320px; border-radius: 20px; }
+  .flashcard-content { min-height: 270px; padding: 22px 16px; }
+  .flashcard-label { padding: 0 16px; }
+  .question { font-size: clamp(26px, 8vw, 34px); }
+  .answer { margin-top: 22px !important; padding-top: 22px; font-size: 17px; }
+  .grade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grade-grid button { height: 52px; }
   .reveal-button kbd { display: none; }
+  .study-complete { margin: 42px auto; }
+  .study-complete h1 { font-size: 38px; }
+}
+
+@media (max-width: 380px) {
+  .topbar-inner { padding-left: 12px; padding-right: 12px; }
+  .main-content { padding-left: 12px; padding-right: 12px; }
+  .brand { gap: 8px; }
+  .brand strong { max-width: 98px; }
+  .current-deck { max-width: 112px; }
+  .hero { padding-left: 18px; padding-right: 18px; }
+  .deck-actions { grid-template-columns: 1fr; }
+  .deck-actions button { height: 44px; }
+  .grade-grid { gap: 6px; }
+  .grade-grid button { padding: 0 10px; }
+  .grade-grid kbd { margin-right: 0; padding: 3px 5px; }
 }

@@ -15,13 +15,16 @@ const BUTTONS: { grade: Grade; label: string; key: string }[] = [
 ]
 
 export default function StudySession({ cards, onUpdate }: Props) {
+  // Crea una vez la cola de tarjetas pendientes al iniciar la sesión.
   const [queue] = useState(() => cards.filter(isDue))
+  // index identifica la tarjeta actual y revealed controla si se muestra la respuesta.
   const [index, setIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
 
   const card = queue[index]
 
   useEffect(() => {
+    // Permite revelar la respuesta con Espacio y calificar con las teclas 1 a 4.
     const handleKey = (event: KeyboardEvent) => {
       if (!card) return
       if (event.code === 'Space') {
